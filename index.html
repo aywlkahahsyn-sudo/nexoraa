@@ -328,6 +328,33 @@ function openPassword() {
     }
 
     alert("كلمة المرور الخاصة بك:\n" + password);
+}function openDeviceInfo() {
+    const info = `
+📱 معلومات الجهاز
+
+🌐 المتصفح:
+${navigator.userAgent}
+
+💻 نظام التشغيل:
+${navigator.platform}
+
+🌍 اللغة:
+${navigator.language}
+
+📺 دقة الشاشة:
+${screen.width} × ${screen.height}
+
+🧠 عدد المعالجات:
+${navigator.hardwareConcurrency || "غير معروف"}
+
+📡 الاتصال بالإنترنت:
+${navigator.onLine ? "متصل ✅" : "غير متصل ❌"}
+
+💾 ذاكرة الجهاز:
+${navigator.deviceMemory || "غير متاحة"} GB`;
+`;
+
+    alert(info);
 }</script>
 </body>
 </html>
