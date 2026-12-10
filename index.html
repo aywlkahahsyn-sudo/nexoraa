@@ -313,6 +313,21 @@ function calculate() {
         calcValue = "";
     }
 }
-</script>
+function openPassword() {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%";
+    let password = "";
+    const length = Number(prompt("كم حرف تريد لكلمة المرور؟", "16"));
+
+    if (!Number.isInteger(length) || length < 4 || length > 64) {
+        alert("اختر رقماً من 4 إلى 64");
+        return;
+    }
+
+    for (let i = 0; i < length; i++) {
+        password += chars[Math.floor(Math.random() * chars.length)];
+    }
+
+    alert("كلمة المرور الخاصة بك:\n" + password);
+}</script>
 </body>
 </html>
