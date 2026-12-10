@@ -199,6 +199,120 @@ search.addEventListener("input", function() {
     });
 });
 </script>
+<style>
+.calculator {
+    background: #111c30;
+    border: 1px solid #263650;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 25px 0;
+    direction: ltr;
+}
+.calculator h2 {
+    color: #20d47a;
+    text-align: center;
+    margin-bottom: 15px;
+}
+#calcDisplay {
+    width: 100%;
+    padding: 20px 10px;
+    font-size: 30px;
+    background: #080b16;
+    color: white;
+    border: 0;
+    border-radius: 12px;
+    text-align: right;
+    margin-bottom: 15px;
+}
+.calcButtons {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 9px;
+}
+.calcButtons button {
+    padding: 18px 5px;
+    border: 0;
+    border-radius: 12px;
+    background: #263650;
+    color: white;
+    font-size: 21px;
+}
+.calcButtons button.op {
+    background: #087c49;
+}
+.calcButtons button.equal {
+    background: #20b970;
+    grid-column: span 2;
+}
+</style>
 
+<div class="calculator">
+    <h2>🧮 NEXORA Calculator</h2>
+    <input id="calcDisplay" readonly value="0">
+
+    <div class="calcButtons">
+        <button class="op" onclick="clearCalc()">AC</button>
+        <button class="op" onclick="calcAdd('%')">%</button>
+        <button class="op" onclick="calcDelete()">⌫</button>
+        <button class="op" onclick="calcAdd('/')">÷</button>
+
+        <button onclick="calcAdd('7')">7</button>
+        <button onclick="calcAdd('8')">8</button>
+        <button onclick="calcAdd('9')">9</button>
+        <button class="op" onclick="calcAdd('*')">×</button>
+
+        <button onclick="calcAdd('4')">4</button>
+        <button onclick="calcAdd('5')">5</button>
+        <button onclick="calcAdd('6')">6</button>
+        <button class="op" onclick="calcAdd('-')">−</button>
+
+        <button onclick="calcAdd('1')">1</button>
+        <button onclick="calcAdd('2')">2</button>
+        <button onclick="calcAdd('3')">3</button>
+        <button class="op" onclick="calcAdd('+')">+</button>
+
+        <button onclick="calcAdd('0')">0</button>
+        <button onclick="calcAdd('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+let calcValue = "";
+
+function calcAdd(value) {
+    calcValue += value;
+    document.getElementById("calcDisplay").value = calcValue;
+}
+
+function clearCalc() {
+    calcValue = "";
+    document.getElementById("calcDisplay").value = "0";
+}
+
+function calcDelete() {
+    calcValue = calcValue.slice(0,-1);
+    document.getElementById("calcDisplay").value = calcValue || "0";
+}
+
+function calculate() {
+    try {
+        if (!calcValue || !/^[0-9+\-*/%.() ]+$/.test(calcValue)) {
+            throw new Error();
+        }
+
+        let expression = calcValue.replace(/(\d+(?:\.\d+)?)%/g, "($1/100)");
+        let result = Function('"use strict"; return (' + expression + ')')();
+
+        if (!Number.isFinite(result)) throw new Error();
+
+        calcValue = String(Number(result.toPrecision(12)));
+        document.getElementById("calcDisplay").value = calcValue;
+    } catch {
+        document.getElementById("calcDisplay").value = "خطأ";
+        calcValue = "";
+    }
+}
+</script>
 </body>
 </html>
